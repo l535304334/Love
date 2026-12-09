@@ -1,0 +1,164 @@
+.anniversary-add-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #FFFFFF 100%);
+  padding: 32px 24px calc(40px + env(safe-area-inset-bottom));
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: radial-gradient(ellipse at top, rgba(255, 179, 198, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.anni-field {
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.anni-label {
+  display: block;
+  font-size: 26px;
+  color: var(--color-text);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.anni-input-wrap {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(255, 143, 171, 0.06);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+}
+
+.anni-input {
+  height: 64px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+.anni-date-btn {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(255, 143, 171, 0.06);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:active {
+    border-color: var(--color-primary);
+    transform: scale(0.99);
+  }
+}
+
+.anni-date-text {
+  font-size: 26px;
+  color: var(--color-text);
+}
+
+.anni-date-text.placeholder {
+  color: var(--color-text-light);
+}
+
+.anni-type-row {
+  display: flex;
+  gap: 12px;
+}
+
+.anni-type-select {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(255, 143, 171, 0.06);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:active {
+    border-color: var(--color-primary);
+    transform: scale(0.97);
+  }
+
+  &.active {
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, rgba(255, 143, 171, 0.1) 0%, rgba(255, 179, 198, 0.1) 100%);
+    box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.15);
+  }
+}
+
+.anni-type-text {
+  font-size: 24px;
+  color: var(--color-text);
+}
+
+.anni-type-select.active .anni-type-text {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.anni-save-area {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+.anni-save-btn {
+  width: 100%;
+  padding: 18px 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.35);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+}
+
+.anni-save-text {
+  font-size: 28px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.anni-delete-btn {
+  width: 100%;
+  padding: 16px 0;
+  background: transparent;
+  border: 2px solid var(--color-secondary-pink);
+  border-radius: 32px;
+  text-align: center;
+  transition: all 0.2s ease;
+
+  &:active {
+    background: rgba(255, 107, 138, 0.08);
+    border-color: var(--color-primary-dark);
+    transform: scale(0.97);
+  }
+}
+
+.anni-delete-text {
+  font-size: 26px;
+  color: var(--color-primary-dark);
+  font-weight: 500;
+  letter-spacing: 1px;
+}

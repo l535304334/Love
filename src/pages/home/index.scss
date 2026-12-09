@@ -1,0 +1,748 @@
+// 首页（马卡龙清新少女风）
+
+.home-page {
+  padding: 20px;
+  padding-bottom: calc(var(--tab-bar-height) + 32px);
+  position: relative;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #FFE5EC 280px, var(--color-bg) 280px);
+}
+
+// 内容层在氛围渐变之上 + 卡片错落动画
+.home-section {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+  animation: cardFadeIn 0.4s var(--ease-transition) both;
+  will-change: transform, opacity;
+
+  &:nth-child(1) { animation-delay: 0.08s; }
+  &:nth-child(2) { animation-delay: 0.16s; }
+  &:nth-child(3) { animation-delay: 0.24s; }
+  &:nth-child(4) { animation-delay: 0.32s; }
+  &:nth-child(5) { animation-delay: 0.40s; }
+  &:nth-child(6) { animation-delay: 0.48s; }
+}
+
+.home-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+
+  &::before {
+    content: '🌸';
+    margin-right: 6px;
+    font-size: 26px;
+  }
+}
+
+.section-more {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+// 倒计时网格
+.countdown-grid {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.countdown-grid-item {
+  flex: 1;
+  min-width: calc(50% - 7px);
+}
+
+// 未设置时的引导提示
+.countdown-setup-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFFFFF 100%);
+  border-radius: 20px;
+  border: 1px dashed var(--color-secondary-pink);
+  min-height: 120px;
+  gap: 8px;
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.countdown-setup-icon {
+  font-size: 40px;
+}
+
+.countdown-setup-text {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.5;
+}
+
+// 天气未设置时的引导提示
+.weather-setup-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFFFFF 100%);
+  border-radius: 20px;
+  border: 1px dashed var(--color-secondary-pink);
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.weather-setup-icon {
+  font-size: 36px;
+}
+
+.weather-setup-text {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+}
+
+// 天气获取失败时的重试提示
+.weather-error-prompt {
+  border-style: solid;
+  border-color: #FFD6DE;
+  background: linear-gradient(135deg, #FFF0F3 0%, #FFFFFF 100%);
+
+  .weather-setup-text {
+    color: #E5637A;
+  }
+}
+
+// ── 折叠区 ──
+
+.collapsible-section {
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+
+  &:active {
+    background: rgba(255, 245, 248, 0.6);
+  }
+}
+
+.collapsible-title {
+  font-size: 30px;
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  &::before {
+    content: '✨';
+    margin-right: 8px;
+    font-size: 26px;
+  }
+}
+
+.collapsible-indicator {
+  font-size: 24px;
+  color: var(--color-primary);
+  font-weight: 500;
+  padding: 6px 16px;
+  background: rgba(255, 194, 209, 0.3);
+  border-radius: 14px;
+}
+
+.collapsible-body {
+  padding: 4px 24px 24px;
+}
+
+// 速览-最近动态区块
+.recent-section {
+  margin-bottom: 18px;
+}
+
+.recent-section-title {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+// 最近留言
+.recent-note-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.recent-note-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-purple) 100%);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recent-note-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.recent-note-sender {
+  font-size: 24px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.recent-note-text {
+  font-size: 26px;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 心情动态
+.recent-mood-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, rgba(255, 245, 248, 0.8) 0%, rgba(248, 232, 255, 0.6) 100%);
+  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.recent-mood-emoji {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.recent-mood-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recent-mood-text {
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.recent-mood-activity {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+}
+
+// 最近书信
+.recent-letter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(189, 224, 254, 0.18);
+  border-radius: 18px;
+  border: 1px solid rgba(189, 224, 254, 0.4);
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.recent-letter-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.recent-letter-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.recent-letter-title {
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-letter-format {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+// 未读汇总
+.unread-list {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.unread-item {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 194, 209, 0.28);
+  border-radius: 16px;
+  padding: 12px 20px;
+  transition: transform var(--ease-micro);
+  border: 1px solid rgba(255, 194, 209, 0.4);
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:nth-child(2) {
+    background: rgba(189, 224, 254, 0.32);
+    border-color: rgba(189, 224, 254, 0.5);
+  }
+  &:nth-child(3) {
+    background: rgba(255, 224, 102, 0.28);
+    border-color: rgba(255, 224, 102, 0.5);
+  }
+  &:nth-child(4) {
+    background: rgba(200, 182, 255, 0.28);
+    border-color: rgba(200, 182, 255, 0.5);
+  }
+}
+
+.unread-icon {
+  font-size: 30px;
+  margin-right: 8px;
+}
+
+.unread-text {
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.unread-empty {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  padding: 8px 0;
+  letter-spacing: 0.5px;
+}
+
+// 打卡速览
+.checkin-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkin-section-title {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.checkin-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checkin-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(152, 216, 170, 0.28);
+  border-radius: 16px;
+  padding: 10px 18px;
+  border: 1px solid rgba(152, 216, 170, 0.5);
+}
+
+.checkin-tag-icon {
+  font-size: 28px;
+}
+
+.checkin-tag-text {
+  font-size: 26px;
+  color: #5BA77A;
+  font-weight: 600;
+}
+
+// ── 快捷入口：马卡龙胶囊四色 ──
+
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 20px 12px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+}
+
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.94);
+    background: rgba(255, 245, 248, 0.6);
+  }
+}
+
+// 快捷入口图标背景：四种马卡龙色
+.quick-action-icon {
+  font-size: 40px;
+  margin-bottom: 6px;
+  width: 72px;
+  height: 72px;
+  line-height: 72px;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(255, 194, 209, 0.3);
+  transition: transform var(--ease-bounce);
+}
+
+.quick-action:nth-child(1) .quick-action-icon {
+  background: rgba(255, 194, 209, 0.35); // 樱花粉 - 心情
+}
+.quick-action:nth-child(2) .quick-action-icon {
+  background: rgba(189, 224, 254, 0.4);   // 天空蓝 - 留言
+}
+.quick-action:nth-child(3) .quick-action-icon {
+  background: rgba(255, 224, 102, 0.35);  // 奶油黄 - 取件
+}
+.quick-action:nth-child(4) .quick-action-icon {
+  background: rgba(200, 182, 255, 0.35);  // 薰衣草紫 - 一起
+}
+
+.quick-action:active .quick-action-icon {
+  transform: scale(1.1);
+}
+
+.quick-action-label {
+  font-size: 22px;
+  color: var(--color-text);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+// ── 每日小情话 ──
+
+.daily-whisper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFE5EE 100%);
+  border-radius: 24px;
+  border: 1px solid #FFE5EC;
+  box-shadow: 0 4px 16px rgba(255, 179, 198, 0.15);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255, 194, 209, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.daily-whisper-icon {
+  font-size: 44px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.daily-whisper-text {
+  flex: 1;
+  font-size: 28px;
+  color: var(--color-text);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+// ── 骨架屏（粉色系） ──
+
+.home-skeleton {
+  padding: 20px;
+  padding-bottom: calc(var(--tab-bar-height) + 32px);
+}
+
+.skeleton-block {
+  height: 120px;
+  background: linear-gradient(90deg, #FFF0F3 25%, #FFE5EC 50%, #FFF0F3 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.skeleton-row {
+  height: 40px;
+  background: linear-gradient(90deg, #FFF0F3 25%, #FFE5EC 50%, #FFF0F3 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ── 游客模式（模拟数据预览） ──
+
+.guest-mode {
+  padding: 20px;
+  padding-bottom: calc(var(--tab-bar-height) + 48px);
+}
+
+.guest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, rgba(255, 194, 209, 0.35) 0%, rgba(255, 179, 198, 0.25) 100%);
+  border-radius: 20px;
+  margin-bottom: 20px;
+  border: 1px dashed var(--color-primary-light);
+  animation: cardFadeIn 0.5s var(--ease-transition) both;
+}
+
+.guest-banner-icon {
+  font-size: 28px;
+  margin-right: 8px;
+}
+
+.guest-banner-text {
+  font-size: 24px;
+  color: #B06A7E;
+  font-weight: 500;
+  letter-spacing: 1px;
+  flex: 1;
+}
+
+.guest-banner-exit {
+  font-size: 24px;
+  color: #B06A7E;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+.guest-section {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 28px;
+  animation: cardFadeIn 0.5s var(--ease-transition) both;
+  animation-delay: 0.1s;
+}
+
+.guest-section-title {
+  display: block;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 16px;
+  padding-left: 8px;
+}
+
+.feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.feature-card {
+  flex: 1 1 calc(33.333% - 16px);
+  min-width: 180px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(255, 143, 171, 0.1);
+  border: 1px solid #FFE5EC;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.feature-icon {
+  display: block;
+  font-size: 52px;
+  margin-bottom: 8px;
+}
+
+.feature-title {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.feature-desc {
+  display: block;
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+// 登录引导卡片
+.login-guide-card {
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFE5EE 100%);
+  border-radius: 24px;
+  padding: 40px 28px 32px;
+  text-align: center;
+  border: 1px solid #FFD6E0;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.2);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255, 194, 209, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.guide-card-title {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.guide-card-desc {
+  display: block;
+  font-size: 24px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  white-space: pre-line;
+}
+
+.guide-card-btn {
+  display: inline-block;
+  padding: 16px 64px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 32px;
+  box-shadow: 0 6px 20px rgba(255, 143, 171, 0.35);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+}
+
+.guide-card-btn-text {
+  font-size: 28px;
+  color: #FFFFFF;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.guide-card-hint {
+  display: block;
+  font-size: 20px;
+  color: #B89DA3;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

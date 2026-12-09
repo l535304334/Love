@@ -1,0 +1,1325 @@
+// 我们页（马卡龙清新少女风）
+
+// ── 页面布局 ──
+
+.us-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--tab-bar-height));
+  background: var(--color-bg);
+}
+
+// 游客模式空状态由全局 GuestPlaceholder 组件承载（components/GuestPlaceholder）
+
+.us-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── 通用空状态 ──
+
+.us-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100px 40px 60px;
+  gap: 14px;
+}
+
+.us-empty-icon {
+  font-size: 144px;
+  margin-bottom: 16px;
+  opacity: 0.9;
+  animation: float-gentle 2.5s ease-in-out infinite;
+  line-height: 1;
+}
+
+.us-empty-text {
+  font-size: 32px;
+  color: var(--color-text);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.us-empty-hint {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.us-empty-btn {
+  margin-top: 20px;
+  padding: 18px 48px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 36px;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+.us-empty-btn-icon {
+  font-size: 28px;
+  color: #fff;
+}
+
+.us-empty-btn-text {
+  font-size: 28px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+// ── 浮动按钮 ──
+
+.us-float-btn {
+  position: fixed;
+  right: 32px;
+  bottom: 200px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.45);
+  z-index: 10;
+  border: 4px solid #FFFFFF;
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  &.uploading {
+    opacity: 0.7;
+  }
+}
+
+.us-float-btn-icon {
+  font-size: 44px;
+  color: #fff;
+  line-height: 1;
+}
+
+.us-float-ai-btn {
+  position: fixed;
+  right: 32px;
+  bottom: 260px;
+  z-index: 10;
+}
+
+// ════════════════════════════════════════
+// 打卡 Tab
+// ════════════════════════════════════════
+
+.checkins-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+// ── 连续打卡 Hero 卡片 ──
+
+.streak-hero {
+  position: relative;
+  margin: 20px 20px 16px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(255, 143, 171, 0.22);
+  animation: cardFadeIn 0.4s var(--ease-transition) both;
+}
+
+.streak-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 45%, var(--color-secondary-purple) 100%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -30px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: -20px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.streak-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 26px;
+}
+
+.streak-hero-flame {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(4px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.streak-hero-flame-icon {
+  font-size: 48px;
+  line-height: 1;
+  animation: float-gentle 2.8s ease-in-out infinite;
+}
+
+.streak-hero-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.streak-hero-count {
+  font-size: 64px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(255, 107, 138, 0.35);
+  letter-spacing: 1px;
+}
+
+.streak-hero-label {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.streak-hero-date {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-bottom: 4px;
+}
+
+.checkins-scroll {
+  flex: 1;
+  padding: 0 20px;
+}
+
+.checkins-section {
+  margin-top: 24px;
+}
+
+.checkins-section-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 14px;
+  display: block;
+
+  &::before {
+    content: '✨';
+    margin-right: 6px;
+    font-size: 22px;
+  }
+}
+
+.checkins-empty-hint {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  display: block;
+  padding: 24px 0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+// 每日打卡项
+.checkin-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+// 打卡弹跳动画
+.checkin-bounce {
+  animation: checkinBounce 0.4s var(--ease-bounce);
+  will-change: transform;
+}
+
+.checkin-item-icon {
+  font-size: 36px;
+  margin-right: 14px;
+}
+
+.checkin-item-name {
+  flex: 1;
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.checkin-checkbox {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--ease-micro);
+
+  &.checked {
+    background: var(--color-accent-green);
+    border-color: var(--color-accent-green);
+    box-shadow: 0 0 0 3px rgba(152, 216, 170, 0.2);
+  }
+}
+
+.checkin-check-icon {
+  font-size: 16px;
+  color: #fff;
+  line-height: 1;
+}
+
+// 自由打卡网格
+.checkins-free-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.checkin-free-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 18px 8px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: transform var(--ease-micro);
+  position: relative;
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &.checkin-free-item--checked {
+    background: linear-gradient(135deg, #F0FFF4 0%, #FFFFFF 60%);
+    border-color: rgba(152, 216, 170, 0.5);
+  }
+}
+
+.checkin-free-item--checked .checkin-free-icon {
+  filter: drop-shadow(0 2px 6px rgba(152, 216, 170, 0.4));
+}
+
+.checkin-free-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.checkin-free-name {
+  font-size: 24px;
+  color: var(--color-text);
+  text-align: center;
+  font-weight: 500;
+}
+
+.checkin-free-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  background: linear-gradient(135deg, var(--color-accent-green) 0%, #7BC893 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(152, 216, 170, 0.4);
+}
+
+.checkin-free-badge-text {
+  font-size: 18px;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+// 添加打卡项按钮
+.checkins-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  margin-top: 18px;
+  border: 2px dashed var(--color-secondary-pink);
+  border-radius: 20px;
+  background: rgba(255, 245, 248, 0.5);
+  transition: all var(--ease-micro);
+
+  &:active {
+    background: rgba(255, 194, 209, 0.2);
+    border-color: var(--color-primary);
+  }
+}
+
+.checkins-add-icon {
+  font-size: 30px;
+  color: var(--color-primary);
+  margin-right: 8px;
+}
+
+.checkins-add-text {
+  font-size: 26px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.checkins-ai-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0 8px;
+}
+
+// ── 添加打卡项表单弹窗 ──
+
+.checkins-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(92, 75, 81, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade-in 0.2s ease-out both;
+}
+
+.checkins-form {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 28px 28px 0 0;
+  padding: 28px 24px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom) + var(--tab-bar-height, 120px));
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: modalFadeIn 0.3s var(--ease-bounce) both;
+  box-shadow: var(--shadow-lg);
+}
+
+.checkins-form-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.checkins-form-label {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-bottom: 10px;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+.checkins-form-input-wrap {
+  background: var(--color-bg);
+  border-radius: 16px;
+  padding: 0 16px;
+  border: 2px solid var(--color-border);
+  transition: border-color var(--ease-micro);
+
+}
+
+.checkins-form-input {
+  height: 64px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+.checkins-form-types {
+  display: flex;
+  gap: 14px;
+}
+
+.checkins-form-type {
+  flex: 1;
+  background: var(--color-bg);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  border: 2px solid var(--color-border);
+  font-size: 26px;
+  color: var(--color-text);
+  transition: all var(--ease-micro);
+
+  &.active {
+    border-color: var(--color-primary);
+    background: rgba(255, 194, 209, 0.2);
+    color: var(--color-primary-dark);
+    font-weight: 500;
+  }
+}
+
+.checkins-form-emojis {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+
+.checkins-form-emoji {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg);
+  font-size: 32px;
+  transition: all var(--ease-micro);
+
+  &.active {
+    border-color: var(--color-primary);
+    background: rgba(255, 194, 209, 0.2);
+    transform: scale(1.05);
+  }
+}
+
+.checkins-form-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.checkins-form-cancel {
+  flex: 1;
+  text-align: center;
+  padding: 16px;
+  border-radius: 28px;
+  font-size: 28px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  font-weight: 500;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.checkins-form-submit {
+  flex: 1;
+  text-align: center;
+  padding: 16px;
+  border-radius: 28px;
+  font-size: 28px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  box-shadow: var(--shadow-md);
+  font-weight: 500;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+// ════════════════════════════════════════
+// 纪念日 Tab
+// ════════════════════════════════════════
+
+.anniversaries-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.anniversaries-scroll {
+  flex: 1;
+  padding: 20px 20px;
+}
+
+.anni-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 24px 26px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+
+  // 在一起日：Hero 渐变卡片
+  &--together {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 50%, var(--color-secondary-purple) 100%);
+    border: none;
+    box-shadow: 0 10px 30px rgba(255, 143, 171, 0.25);
+    padding: 32px 28px;
+
+    .anni-card-name {
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(255, 107, 138, 0.3);
+    }
+
+    .anni-card-date {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .anni-card-elapsed {
+      color: #fff;
+      font-size: 56px;
+      font-weight: 700;
+      text-shadow: 0 2px 12px rgba(255, 107, 138, 0.35);
+      letter-spacing: 1px;
+    }
+  }
+}
+
+.anni-card-badge {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-size: 56px;
+  opacity: 0.35;
+  transform: rotate(15deg);
+}
+
+.anni-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.anni-card-name {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+}
+
+.anni-card-countdown {
+  font-size: 24px;
+  color: var(--color-primary);
+  background: rgba(255, 194, 209, 0.3);
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-weight: 500;
+
+  &.urgent {
+    color: var(--color-primary-dark);
+    background: rgba(255, 107, 138, 0.15);
+  }
+}
+
+.anni-card-date {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+}
+
+.anni-card-elapsed {
+  font-size: 30px;
+  color: var(--color-primary);
+  font-weight: 600;
+  display: block;
+  margin-top: 8px;
+}
+
+.anni-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.anni-card-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-radius: 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  transition: all var(--ease-micro);
+
+  &:active {
+    transform: scale(0.96);
+    background: rgba(255, 194, 209, 0.2);
+  }
+
+  &--danger {
+    background: #FFF5F5;
+    border-color: #FFE0E0;
+
+    .anni-card-action-icon,
+    .anni-card-action-text {
+      color: var(--color-primary-dark);
+    }
+
+    &:active {
+      background: rgba(255, 107, 138, 0.1);
+    }
+  }
+}
+
+.anni-card-action-icon {
+  font-size: 26px;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.anni-card-action-text {
+  font-size: 24px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+// ════════════════════════════════════════
+// 愿望 Tab
+// ════════════════════════════════════════
+
+.wishes-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.wishes-scroll {
+  flex: 1;
+  padding: 20px 20px;
+}
+
+// ── 愿望进度卡片 ──
+
+.wish-progress-card {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(200, 182, 255, 0.25);
+  animation: cardFadeIn 0.4s var(--ease-transition) both;
+}
+
+.wish-progress-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-secondary-purple) 0%, var(--color-primary-light) 100%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -20px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.wish-progress-content {
+  position: relative;
+  z-index: 1;
+  padding: 28px 26px;
+}
+
+.wish-progress-info {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.wish-progress-done {
+  font-size: 64px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(150, 130, 220, 0.35);
+}
+
+.wish-progress-sep {
+  font-size: 36px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+}
+
+.wish-progress-total {
+  font-size: 36px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.wish-progress-bar-wrap {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.wish-progress-bar {
+  height: 100%;
+  background: #fff;
+  border-radius: 6px;
+  transition: width 0.5s var(--ease-transition);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
+}
+
+.wish-progress-label {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.5px;
+}
+
+.wish-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+
+  &--done {
+    background: linear-gradient(135deg, rgba(152, 216, 170, 0.08) 0%, rgba(255, 255, 255, 1) 100%);
+    border-color: rgba(152, 216, 170, 0.3);
+  }
+}
+
+.wish-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.wish-card-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text);
+  flex: 1;
+  margin-right: 10px;
+  letter-spacing: 0.5px;
+}
+
+.wish-card-status {
+  font-size: 24px;
+  color: var(--color-primary);
+  background: rgba(255, 194, 209, 0.3);
+  padding: 6px 14px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  font-weight: 500;
+
+  &.done {
+    color: #5BA77A;
+    background: rgba(152, 216, 170, 0.25);
+  }
+}
+
+.wish-card-desc {
+  font-size: 28px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-top: 8px;
+  display: block;
+}
+
+.wish-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.wish-card-time {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+}
+
+.wish-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.wish-card-action {
+  font-size: 24px;
+  color: var(--color-primary);
+  padding: 6px 16px;
+  border: 2px solid var(--color-primary);
+  border-radius: 16px;
+  font-weight: 500;
+  transition: all var(--ease-micro);
+
+  &:active {
+    background: rgba(255, 194, 209, 0.2);
+    transform: scale(0.96);
+  }
+
+  &--undo {
+    color: var(--color-text-secondary);
+    border-color: var(--color-text-light);
+  }
+
+  &--edit {
+    color: #8B9DFF;
+    border-color: #B4BEFF;
+  }
+
+  &--delete {
+    color: #E8857C;
+    border-color: #F0B5AE;
+  }
+}
+
+// ════════════════════════════════════════
+// 相册 Tab
+// ════════════════════════════════════════
+
+.photos-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.photos-scroll {
+  flex: 1;
+  padding: 20px 20px;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.photo-item {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  border: 1px solid var(--color-border);
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.photo-thumb {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.photo-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(92, 75, 81, 0.5));
+  padding: 8px 10px;
+}
+
+.photo-date {
+  font-size: 22px;
+  color: #fff;
+}
+
+.photo-note-preview {
+  display: block;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ════════════════════════════════════════
+// 一起 Tab
+// ════════════════════════════════════════
+
+.together-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+// ── 下次见面卡片 ──
+
+.meet-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-bg) 100%);
+  border-radius: 24px;
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  border: 1px solid #FFE5EC;
+  box-shadow: 0 6px 20px rgba(255, 143, 171, 0.1);
+  animation: cardFadeIn 0.4s var(--ease-transition) both;
+
+  &--active {
+    box-shadow: 0 10px 30px rgba(255, 143, 171, 0.18);
+  }
+}
+
+.meet-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.meet-card-icon {
+  font-size: 36px;
+}
+
+.meet-card-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 1px;
+  flex: 1;
+}
+
+.meet-card-countdown {
+  font-size: 24px;
+  color: var(--color-primary-dark);
+  background: rgba(255, 194, 209, 0.3);
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+// ── 见面倒计时 Hero ──
+
+.meet-countdown-hero {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.2);
+}
+
+.meet-countdown-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-purple) 100%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -10px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.meet-countdown-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+  gap: 4px;
+}
+
+.meet-countdown-hero-num {
+  font-size: 80px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2px 16px rgba(255, 107, 138, 0.35);
+  letter-spacing: 2px;
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+.meet-countdown-hero-label {
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 1px;
+}
+
+.meet-field {
+  margin-bottom: 16px;
+}
+
+.meet-label {
+  display: block;
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.meet-date-picker {
+  height: 72px;
+  line-height: 72px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 0 20px;
+
+  &.placeholder {
+    color: var(--color-text-light);
+  }
+}
+
+.meet-input {
+  height: 72px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 0 20px;
+}
+
+.meet-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.meet-save-btn {
+  flex: 1;
+  padding: 18px 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(255, 143, 171, 0.3);
+
+  &:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+
+  &.saving {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.meet-save-text {
+  font-size: 28px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.meet-clear-btn {
+  flex: 0 0 auto;
+  padding: 18px 36px;
+  background: #FFFFFF;
+  border-radius: 32px;
+  text-align: center;
+  border: 1px solid var(--color-secondary-pink);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:active {
+    transform: scale(0.97);
+    background: rgba(255, 107, 138, 0.06);
+  }
+
+  &.saving {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.meet-clear-text {
+  font-size: 28px;
+  color: var(--color-primary-dark);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.together-scroll {
+  flex: 1;
+  padding: 24px 20px;
+}
+
+// 时间线
+.together-timeline {
+  position: relative;
+  padding-left: 24px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--color-secondary-pink), var(--color-border));
+  }
+}
+
+.together-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.together-dot {
+  position: absolute;
+  left: -18px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.15);
+  z-index: 1;
+}
+
+.together-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+}
+
+.together-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.together-type-icon {
+  font-size: 30px;
+}
+
+.together-type-label {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.together-time {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  margin-left: auto;
+}
+
+.together-content {
+  font-size: 28px;
+  color: var(--color-text);
+  margin-top: 10px;
+  line-height: 1.5;
+  display: block;
+}
+
+// 一起底部按钮（流式布局，跟随 .together-tab 列方向，自然位于 us-page 底部，不会被 tab-bar 遮挡）
+.together-actions {
+  flex-shrink: 0;
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+  z-index: 5;
+}
+
+.together-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  // 一起看：蜜桃粉
+  &.watch {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  }
+
+  // 一起听：薰衣草紫
+  &.listen {
+    background: linear-gradient(135deg, var(--color-secondary-purple) 0%, #D8C7FF 100%);
+  }
+}
+
+.together-btn-icon {
+  font-size: 30px;
+}
+
+.together-btn-label {
+  font-size: 30px;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 1px;
+}

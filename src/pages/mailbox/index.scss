@@ -1,0 +1,962 @@
+// 信箱页（马卡龙清新少女风）
+
+.mailbox-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--tab-bar-height));
+  background: var(--color-bg);
+}
+
+// 游客模式空状态由全局 GuestPlaceholder 组件承载（components/GuestPlaceholder）
+
+// ── 入口卡片首页 ──
+
+.mailbox-home-scroll {
+  flex: 1;
+  padding: 0 24px 24px;
+}
+
+.mailbox-home {
+  display: flex;
+  flex-direction: column;
+}
+
+.mailbox-home-header {
+  padding: 16px 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mailbox-home-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 2px;
+}
+
+.mailbox-home-subtitle {
+  font-size: 28px;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.mailbox-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mailbox-entry {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 32px 32px;
+  background: #FFFFFF;
+  border-radius: 28px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 20px rgba(255, 143, 171, 0.1);
+  transition: transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  &.mailbox-entry--pink::before {
+    background: radial-gradient(circle, rgba(255, 194, 209, 0.55) 0%, transparent 70%);
+  }
+  &.mailbox-entry--blue::before {
+    background: radial-gradient(circle, rgba(189, 224, 254, 0.55) 0%, transparent 70%);
+  }
+  &.mailbox-entry--yellow::before {
+    background: radial-gradient(circle, rgba(255, 224, 102, 0.45) 0%, transparent 70%);
+  }
+  &.mailbox-entry--purple::before {
+    background: radial-gradient(circle, rgba(200, 182, 255, 0.45) 0%, transparent 70%);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.mailbox-entry-icon-wrap {
+  width: 104px;
+  height: 104px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+
+  .mailbox-entry--pink & {
+    background: linear-gradient(135deg, #FFE5EC 0%, var(--color-secondary-pink) 100%);
+  }
+  .mailbox-entry--blue & {
+    background: linear-gradient(135deg, #E0F0FF 0%, var(--color-secondary-blue) 100%);
+  }
+  .mailbox-entry--yellow & {
+    background: linear-gradient(135deg, #FFF8DC 0%, #FFE066 100%);
+  }
+  .mailbox-entry--purple & {
+    background: linear-gradient(135deg, #EFE6FF 0%, var(--color-secondary-purple) 100%);
+  }
+}
+
+.mailbox-entry-icon {
+  font-size: 54px;
+}
+
+.mailbox-entry-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--color-primary-dark);
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #FFFFFF;
+}
+
+.mailbox-entry-badge-text {
+  font-size: 22px;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.mailbox-entry-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.mailbox-entry-label {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 1px;
+}
+
+.mailbox-entry-desc {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+}
+
+.mailbox-entry-arrow {
+  font-size: 48px;
+  color: var(--color-text-light);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+
+// ── 分页模式 Tab Bar ──
+
+.mailbox-tab-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+  gap: 8px;
+}
+
+.mailbox-back-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &:active {
+    background: #FFE5EC;
+  }
+}
+
+.mailbox-back-icon {
+  font-size: 40px;
+  color: var(--color-primary);
+  line-height: 1;
+  margin-top: -4px;
+}
+
+.mailbox-tabs-inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.mailbox-tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  position: relative;
+
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+.mailbox-tab-text {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.mailbox-tab-item.active .mailbox-tab-text {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.mailbox-tab-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 32px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 2px;
+}
+
+// ── Tab 内容区 ──
+
+.mailbox-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mailbox-tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px;
+  padding-bottom: 140px;
+}
+
+// ── 留言（便签卡片流，非聊天气泡）──
+
+.notes-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.notes-list {
+  flex: 1;
+  padding: 20px 0;
+}
+
+.notes-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.note-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 22px 24px 18px;
+  box-shadow: 0 4px 16px rgba(149, 119, 130, 0.08);
+  border: 1px solid var(--color-border);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+  }
+}
+
+.note-card--self {
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFFFFF 60%);
+
+  &::before {
+    background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  }
+}
+
+.note-card--partner {
+  background: linear-gradient(135deg, #F0F5FF 0%, #FFFFFF 60%);
+
+  &::before {
+    background: linear-gradient(180deg, var(--color-secondary-blue) 0%, #CDB4FF 100%);
+  }
+}
+
+.note-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.note-card-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.note-card-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(149, 119, 130, 0.15);
+}
+
+.note-card-avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-secondary-pink) 0%, var(--color-secondary-blue) 100%);
+}
+
+.note-card-avatar-text {
+  font-size: 24px;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.note-card-name {
+  font-size: 26px;
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-card-unread-dot {
+  width: 14px;
+  height: 14px;
+  background: var(--color-primary-dark);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255, 107, 138, 0.2);
+}
+
+.note-card-time {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.note-card-content {
+  display: block;
+  font-size: 30px;
+  color: var(--color-text);
+  line-height: 1.7;
+  word-break: break-all;
+  padding-left: 4px;
+}
+
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.note-card-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 16px;
+  background: rgba(255, 143, 171, 0.1);
+  transition: all var(--ease-micro);
+
+  &:active {
+    background: rgba(255, 143, 171, 0.2);
+    transform: scale(0.95);
+  }
+}
+
+.note-card-edit-icon {
+  font-size: 24px;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.note-card-edit-text {
+  font-size: 22px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.note-card-tick {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+// 留言输入区
+.notes-input-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+}
+
+.notes-input-wrap {
+  flex: 1;
+  background: var(--color-bg);
+  border-radius: 24px;
+  padding: 0 18px;
+  border: 2px solid transparent;
+  transition: border-color var(--ease-micro);
+
+}
+
+.notes-input {
+  height: 64px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+.notes-send-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(255, 143, 171, 0.3);
+
+  &:active {
+    transform: scale(0.92);
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+.notes-send-icon {
+  font-size: 28px;
+  color: #fff;
+}
+
+// ── 书信列表 ──
+
+.letters-list {
+  padding: 20px 0;
+}
+
+.letter-card {
+  background: #FFFAF0;
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  border: 1px solid var(--color-border);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  // 信纸横线背景
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(255, 143, 171, 0.05) 31px,
+      rgba(255, 143, 171, 0.05) 32px
+    );
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+.letter-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.letter-card-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.letter-card-format {
+  font-size: 22px;
+  color: var(--color-primary);
+  background: rgba(255, 194, 209, 0.3);
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-weight: 500;
+}
+
+.letter-card-preview {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+}
+
+.letter-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  position: relative;
+}
+
+.letter-card-time {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+.letter-card-unread {
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.2);
+}
+
+.letter-add-btn {
+  position: fixed;
+  right: 32px;
+  bottom: 200px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.45);
+  z-index: 10;
+  border: 4px solid #FFFFFF;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.letter-add-icon {
+  font-size: 44px;
+  color: #fff;
+  line-height: 1;
+}
+
+// ── 取件提醒 ──
+
+.pickup-list {
+  padding: 20px 0;
+}
+
+.pickup-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF9E8 100%);
+  border-radius: 20px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 224, 102, 0.2);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.pickup-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pickup-type {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+}
+
+.pickup-address,
+.pickup-time,
+.pickup-tip {
+  font-size: 24px;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.pickup-desc {
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.pickup-status {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  padding: 4px 14px;
+  background: rgba(255, 224, 102, 0.2);
+  border-radius: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+
+  &.picked {
+    color: #5BA77A;
+    background: rgba(152, 216, 170, 0.25);
+  }
+}
+
+.pickup-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pickup-edit-btn {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--color-bg);
+  transition: all var(--ease-micro);
+
+  &:active {
+    background: rgba(255, 194, 209, 0.3);
+    transform: scale(0.92);
+  }
+}
+
+.pickup-edit-icon {
+  font-size: 28px;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+// ── 备忘录 ──
+
+.memo-list {
+  padding: 20px 0;
+}
+
+.memo-item {
+  display: flex;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  animation: cardFadeIn 0.3s var(--ease-transition) both;
+}
+
+.memo-checkbox {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  margin-right: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--ease-micro);
+
+  &:active {
+    border-color: var(--color-primary);
+  }
+
+  &.done {
+    background: var(--color-accent-green);
+    border-color: var(--color-accent-green);
+  }
+}
+
+.memo-check-icon {
+  font-size: 16px;
+  color: #fff;
+}
+
+.memo-info {
+  flex: 1;
+}
+
+.memo-edit-btn {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--color-bg);
+  transition: all var(--ease-micro);
+
+  &:active {
+    background: rgba(255, 194, 209, 0.3);
+    transform: scale(0.92);
+  }
+}
+
+.memo-edit-icon {
+  font-size: 28px;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.memo-title {
+  font-size: 28px;
+  color: var(--color-text);
+  margin-bottom: 6px;
+  font-weight: 500;
+
+  &.done {
+    text-decoration: line-through;
+    color: var(--color-text-secondary);
+  }
+}
+
+.memo-desc {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.memo-remind {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+// ── 空状态 ──
+
+.mailbox-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100px 40px 60px;
+  gap: 16px;
+}
+
+.mailbox-empty-icon {
+  font-size: 144px;
+  margin-bottom: 16px;
+  opacity: 0.9;
+  animation: float-gentle 2.5s ease-in-out infinite;
+  line-height: 1;
+}
+
+.mailbox-empty-text {
+  font-size: 34px;
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.mailbox-empty-hint {
+  font-size: 28px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+}
+
+.mailbox-empty-btn {
+  margin-top: 20px;
+  padding: 20px 56px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 40px;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+.mailbox-empty-btn-icon {
+  font-size: 30px;
+  color: #fff;
+}
+
+.mailbox-empty-btn-text {
+  font-size: 30px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+// ── 首页操作提示 ──
+
+.mailbox-home-tip {
+  margin-top: 32px;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.mailbox-home-tip-text {
+  font-size: 24px;
+  color: #B8A5AB;
+  letter-spacing: 0.5px;
+}
+
+// ── 删除确认弹窗 ──
+
+.delete-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(92, 75, 81, 0.45);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fade-in 0.2s ease-out both;
+}
+
+.delete-modal {
+  width: 560px;
+  background: #FFFFFF;
+  border-radius: 32px;
+  padding: 40px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 20px 60px rgba(92, 75, 81, 0.25);
+  animation: deleteModalIn 0.3s var(--ease-bounce) both;
+}
+
+@keyframes deleteModalIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.delete-modal-icon {
+  font-size: 72px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.delete-modal-title {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.delete-modal-hint {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  margin-bottom: 28px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.delete-modal-actions {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.delete-modal-cancel {
+  flex: 1;
+  text-align: center;
+  padding: 20px;
+  border-radius: 32px;
+  font-size: 30px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  font-weight: 500;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.delete-modal-confirm {
+  flex: 1;
+  text-align: center;
+  padding: 20px;
+  border-radius: 32px;
+  font-size: 30px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  box-shadow: 0 8px 20px rgba(255, 107, 138, 0.35);
+  font-weight: 600;
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &.disabled {
+    opacity: 0.6;
+  }
+}
+

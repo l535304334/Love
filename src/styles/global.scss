@@ -1,0 +1,12 @@
+// ==========================================
+// 两地 Love — 全局样式入口（马卡龙清新少女风）
+// 模块化拆分：base / buttons / cards / decorations / animations / utilities
+// ==========================================
+
+@use './variables.scss' as *;
+@use './base.scss' as *;
+@use './buttons.scss' as *;
+@use './cards.scss' as *;
+@use './decorations.scss' as *;
+@use './animations.scss' as *;
+@use './utilities.scss' as *;

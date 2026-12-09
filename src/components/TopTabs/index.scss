@@ -1,0 +1,76 @@
+// 顶部 Tab：蜜桃粉圆角滑块指示器（马卡龙风）
+
+.top-tabs {
+  background: rgba(255, 245, 248, 0.95);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabs-inner {
+  display: flex;
+  padding: 0 8px;
+  width: 100%;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px;
+  position: relative;
+  min-height: 40px;
+
+  &:active {
+    opacity: 0.75;
+  }
+}
+
+.tab-label {
+  font-size: 28px;
+  color: var(--color-text-secondary);
+  transition: color var(--ease-micro), transform var(--ease-bounce);
+}
+
+.tab-item.active .tab-label {
+  color: var(--color-primary);
+  font-weight: 600;
+  animation: tab-bounce 0.5s var(--ease-bounce);
+}
+
+// 徽章
+.tab-badge {
+  background: var(--color-primary);
+  border-radius: 10px;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  margin-left: 6px;
+  box-shadow: 0 2px 6px rgba(255, 143, 171, 0.3);
+}
+
+.badge-text {
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+// 蜜桃粉圆角滑块指示器（替代直线）
+.tab-indicator {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 6px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(255, 143, 171, 0.4);
+}

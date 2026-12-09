@@ -1,0 +1,115 @@
+// ==========================================
+// 装饰元素（纯CSS + emoji）
+// ==========================================
+
+@use './variables.scss' as *;
+
+// ---------- 顶部氛围区 ----------
+.top-halo {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 280px;
+    background: var(--gradient-halo);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > view,
+  > scroll-view,
+  > text,
+  > image {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// 浮动小爱心：::before/::after 绘制 + float动画
+.deco-heart {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0.6;
+  animation: float-gentle 3s ease-in-out infinite;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 16px;
+    background: var(--color-secondary-pink);
+    border-radius: 10px 10px 0 0;
+  }
+
+  &::before {
+    left: 0;
+    transform: rotate(-45deg);
+    transform-origin: 50% 100%;
+  }
+
+  &::after {
+    right: 0;
+    transform: rotate(45deg);
+    transform-origin: 50% 100%;
+  }
+}
+
+// 浮动小星星：✨ emoji 装饰
+.deco-star {
+  position: absolute;
+  font-size: 28px;
+  pointer-events: none;
+  opacity: 0.7;
+  animation: float-gentle 2.5s ease-in-out infinite;
+  user-select: none;
+}
+
+// 小圆点装饰：散落的粉色/紫色圆点
+.deco-dots {
+  position: absolute;
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  &::before {
+    width: 10px;
+    height: 10px;
+    background: var(--color-secondary-pink);
+    top: 0;
+    left: 0;
+  }
+
+  &::after {
+    width: 6px;
+    height: 6px;
+    background: var(--color-secondary-purple);
+    top: 14px;
+    left: 16px;
+    opacity: 0.7;
+  }
+}
+
+// 卡片小耳朵：右上角小三角装饰
+.deco-ear {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 16px solid var(--color-secondary-pink);
+  transform: translateY(-1px);
+}

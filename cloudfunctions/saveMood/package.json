@@ -1,0 +1,9 @@
+{
+  "name": "saveMood",
+  "version": "1.0.0",
+  "description": "保存心情记录（通过 openId 推导 userId，避免前端直接写库权限问题）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

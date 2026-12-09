@@ -1,0 +1,408 @@
+// 我的一天页（马卡龙清新少女风）
+
+.my-today-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #FFE5EC 280px, var(--color-bg) 280px);
+  padding: 20px;
+  padding-bottom: calc(var(--tab-bar-height) + 32px);
+  position: relative;
+}
+
+.my-today-section {
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  animation: cardFadeIn 0.4s var(--ease-transition) both;
+
+  &:nth-child(1) { animation-delay: 0.08s; }
+  &:nth-child(2) { animation-delay: 0.16s; }
+  &:nth-child(3) { animation-delay: 0.24s; }
+  &:nth-child(4) { animation-delay: 0.32s; }
+  &:nth-child(5) { animation-delay: 0.40s; }
+  &:nth-child(6) { animation-delay: 0.48s; }
+}
+
+// ── Hero 头部卡片 ──
+
+.my-today-hero {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-bg) 100%);
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(255, 143, 171, 0.08);
+  border: 1px solid rgba(255, 194, 209, 0.3);
+  animation: cardFadeIn 0.4s var(--ease-transition) both;
+}
+
+.hero-date-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.hero-date-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-date {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.hero-weekday {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+}
+
+.hero-greeting {
+  font-size: 24px;
+  color: var(--color-primary);
+  font-weight: 500;
+  padding: 6px 16px;
+  background: rgba(255, 143, 171, 0.08);
+  border-radius: 20px;
+  align-self: flex-start;
+}
+
+.hero-mood-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  border: 1px dashed var(--color-secondary-pink);
+}
+
+.hero-mood-emoji {
+  font-size: 32px;
+}
+
+.hero-mood-text {
+  font-size: 24px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+// ── 保存中提示 ──
+
+.saving-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saving-text {
+  font-size: 20px;
+  color: var(--color-text-secondary);
+}
+
+// ── 区段计数 ──
+
+.section-count {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+}
+
+.section-link {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.section-link-icon {
+  font-size: 20px;
+  margin-left: 4px;
+}
+
+// ── 对方心情卡片 ──
+
+.partner-mood-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #F0F7FF 0%, #FFFFFF 100%);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #E0EFFF;
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.partner-mood-emoji {
+  font-size: 48px;
+}
+
+.partner-mood-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.partner-mood-text {
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.partner-mood-activity {
+  font-size: 24px;
+  color: #7A9CC6;
+}
+
+.partner-mood-time {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+// ── 今日课程速览 ──
+
+.course-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.course-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.99);
+    background: rgba(255, 245, 248, 0.6);
+  }
+}
+
+.course-preview-time {
+  flex-shrink: 0;
+  width: 80px;
+  text-align: center;
+  padding: 8px 0;
+  background: linear-gradient(135deg, var(--color-secondary-pink) 0%, var(--color-primary) 100%);
+  border-radius: 12px;
+}
+
+.course-preview-period {
+  font-size: 22px;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.course-preview-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.course-preview-name {
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.course-preview-location {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+.course-preview-loading {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+}
+
+.course-preview-loading-text {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+}
+
+.course-preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFFFFF 100%);
+  border-radius: 16px;
+  border: 1px dashed var(--color-secondary-pink);
+  transition: transform var(--ease-micro);
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.course-preview-empty-icon {
+  font-size: 40px;
+}
+
+.course-preview-empty-text {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+}
+
+// ── 心情历史时间线 ──
+
+.mood-timeline {
+  position: relative;
+  padding-left: 24px;
+}
+
+.mood-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-secondary-pink), var(--color-border));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 20px;
+  padding-left: 16px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.15);
+}
+
+.timeline-time-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.timeline-time {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+.timeline-day-label {
+  font-size: 20px;
+  color: var(--color-primary);
+  padding: 2px 10px;
+  background: rgba(255, 143, 171, 0.1);
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.timeline-content {
+  display: flex;
+  align-items: baseline;
+}
+
+.timeline-emoji {
+  font-size: 32px;
+  margin-right: 8px;
+}
+
+.timeline-mood {
+  font-size: 26px;
+  color: var(--color-text);
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+.timeline-activity {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+}
+
+.timeline-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFFFFF 100%);
+  border-radius: 20px;
+  border: 1px dashed var(--color-secondary-pink);
+}
+
+.timeline-empty-emoji {
+  font-size: 56px;
+}
+
+.timeline-empty-text {
+  font-size: 26px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.timeline-empty-hint {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+}
+
+// ── Loading ──
+
+.loading-spinner-sm {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

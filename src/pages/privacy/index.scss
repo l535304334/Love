@@ -1,0 +1,128 @@
+.privacy-page {
+  height: 100vh;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #FFFFFF 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: radial-gradient(ellipse at top, rgba(255, 179, 198, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+// ── 顶部 Tab 切换 ──
+
+.privacy-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+}
+
+.privacy-tab {
+  flex: 1;
+  padding: 24px 0;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+
+  &.active {
+    .privacy-tab-text {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      border-radius: 2px;
+    }
+  }
+}
+
+.privacy-tab-text {
+  font-size: 28px;
+  color: var(--color-text-secondary);
+  transition: color 0.3s ease;
+}
+
+// ── 滚动区域 ──
+
+.privacy-scroll {
+  flex: 1;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.privacy-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 36px 28px;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.12);
+  border: 1px solid var(--color-border);
+  position: relative;
+}
+
+.privacy-title {
+  display: block;
+  font-size: 42px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  letter-spacing: 2px;
+}
+
+.privacy-update {
+  display: block;
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.privacy-section-title {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+  line-height: 1.6;
+
+  &::before {
+    content: '🌿';
+    margin-right: 6px;
+  }
+}
+
+.privacy-text {
+  display: block;
+  font-size: 26px;
+  color: var(--color-text);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  margin-bottom: 4px;
+}
+
+.privacy-spacer {
+  height: 20px;
+}

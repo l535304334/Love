@@ -1,0 +1,9 @@
+{
+  "name": "manageRecord",
+  "version": "1.0.0",
+  "description": "统一管理记录的获取与删除（跨用户权限安全）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

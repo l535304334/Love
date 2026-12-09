@@ -1,0 +1,107 @@
+.wish-add-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #FFFFFF 100%);
+  padding: 32px 24px calc(40px + env(safe-area-inset-bottom));
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: radial-gradient(ellipse at top, rgba(255, 179, 198, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.wish-field {
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.wish-label {
+  display: block;
+  font-size: 26px;
+  color: var(--color-text);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.wish-input-wrap {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(255, 143, 171, 0.06);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+}
+
+.wish-input {
+  height: 64px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+.wish-textarea-wrap {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(255, 143, 171, 0.06);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+}
+
+.wish-textarea {
+  width: 100%;
+  min-height: 120px;
+  font-size: 26px;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  line-height: 1.6;
+}
+
+.wish-count {
+  display: block;
+  text-align: right;
+  font-size: 20px;
+  color: var(--color-text-light);
+  margin-top: 6px;
+}
+
+.wish-save-area {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.wish-save-btn {
+  width: 100%;
+  padding: 18px 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.35);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+}
+
+.wish-save-text {
+  font-size: 28px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 2px;
+}

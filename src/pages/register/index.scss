@@ -1,0 +1,265 @@
+.register-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #FFFFFF 100%);
+  padding: 40px 32px;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: radial-gradient(ellipse at top, rgba(255, 179, 198, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.reg-header {
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.reg-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.reg-subtitle {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+}
+
+.label-optional {
+  color: var(--color-text-light);
+  font-size: var(--font-size-xs);
+  margin-left: 8px;
+}
+
+// ── 头像区 ──
+
+.reg-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.reg-avatar-btn {
+  padding: 0;
+  background: transparent;
+  border: none;
+  line-height: normal;
+
+  &::after {
+    border: none;
+  }
+}
+
+.reg-avatar-wrap {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFE5EC 0%, #FFC6D6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(255, 143, 171, 0.25);
+  border: 4px solid #FFFFFF;
+}
+
+.reg-avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.reg-avatar-fallback {
+  font-size: 56px;
+}
+
+.reg-avatar-loading {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::after {
+    content: '';
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(255, 143, 171, 0.3);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: reg-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes reg-spin {
+  to { transform: rotate(360deg); }
+}
+
+.reg-avatar-hint {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+  margin-top: 12px;
+}
+
+// ── 表单 ──
+
+.form-group {
+  margin-bottom: 32px;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  color: var(--color-text);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.label-required {
+  color: var(--color-primary-dark);
+  margin-left: 4px;
+}
+
+.form-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(255, 143, 171, 0.06);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &.focused {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.15);
+  }
+}
+
+.form-input {
+  flex: 1;
+  height: 72px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.form-date-picker {
+  width: 100%;
+  height: 72px;
+  font-size: 28px;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  line-height: 72px;
+
+  &.placeholder {
+    color: var(--color-text-light);
+  }
+}
+
+.form-error {
+  font-size: 22px;
+  color: var(--color-primary-dark);
+  margin-top: 8px;
+  padding-left: 4px;
+}
+
+// ── 性别选择 ──
+
+.gender-selector {
+  display: flex;
+  gap: 16px;
+}
+
+.gender-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 80px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(255, 143, 171, 0.06);
+  transition: all 0.2s ease;
+
+  &.active {
+    background: linear-gradient(135deg, rgba(255, 143, 171, 0.12) 0%, rgba(255, 179, 198, 0.12) 100%);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.15);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.gender-icon {
+  font-size: 36px;
+}
+
+.gender-text {
+  font-size: 28px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+// ── 提交按钮 ──
+
+.submit-area {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 18px 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 32px;
+  text-align: center;
+  opacity: 1;
+  box-shadow: 0 8px 24px rgba(255, 143, 171, 0.35);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    box-shadow: none;
+  }
+}
+
+.submit-btn-text {
+  font-size: 30px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+// ── 日期选择器 ──
+
+.date-placeholder {
+  color: var(--color-text-light);
+}

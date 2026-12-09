@@ -1,0 +1,9 @@
+{
+  "name": "getMailbox",
+  "version": "1.0.0",
+  "description": "查询信箱消息列表与未读数（admin 权限，解决跨用户查询权限问题）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

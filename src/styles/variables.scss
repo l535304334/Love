@@ -1,0 +1,60 @@
+// ==========================================
+// 两地 Love — CSS 变量（马卡龙清新少女风）
+// ==========================================
+
+page {
+  // ---------- 品牌主色（蜜桃粉系） ----------
+  --color-primary: #FF8FAB;          // 蜜桃粉：主按钮、高亮、品牌色、Tab选中态
+  --color-primary-light: #FFB3C6;    // 浅粉：渐变结束色、hover态、标签背景
+  --color-primary-dark: #FF6B8A;     // 深粉：按钮按压态、重要文字高亮
+
+  // ---------- 辅助色系 ----------
+  --color-secondary-pink: #FFC2D1;   // 樱花粉：次级按钮描边/底色、装饰背景
+  --color-secondary-purple: #C8B6FF; // 薰衣草紫：AI功能入口、特殊强调
+  --color-secondary-blue: #BDE0FE;   // 天空蓝：天气卡片、课程卡片、信息提示
+  --color-secondary-peach: #FFE5D9;  // 蜜桃奶油：关怀模块、温馨提示背景
+  --color-accent-green: #98D8AA;     // 薄荷绿：已完成状态、正向反馈
+  --color-accent-yellow: #FFE066;    // 奶油黄：取件提醒、备忘录、警告提示
+
+  // ---------- 中性色系 ----------
+  --color-bg: #FFF5F8;               // 粉白糖果白：页面全局背景
+  --color-card: #FFFFFF;             // 纯白：通用卡片底色
+  --color-paper: #FFFAF0;            // 温柔米白：信箱信纸卡片专用
+  --color-text: #5C4B51;             // 暖棕灰：正文主文字
+  --color-text-secondary: #A88E95;   // 灰粉棕：次要文字、辅助信息
+  --color-text-light: #D4BFC5;       // 浅粉灰：占位符、禁用状态
+  --color-border: #F8E8EE;           // 浅粉边：分割线、边框、描边
+
+  // ---------- 字体 ----------
+  --font-size-xs: 22px;              // 辅助文字/时间戳
+  --font-size-sm: 24px;              // 标签/小徽章
+  --font-size-base: 28px;            // 正文
+  --font-size-lg: 32px;              // 次级标题/Tab文字
+  --font-size-xl: 36px;              // 页面标题/卡片标题
+  --font-size-xxl: 48px;             // 大标题/倒计时天数字
+
+  // ---------- 圆角 ----------
+  --radius-sm: 12px;                 // 小标签、徽章、输入框
+  --radius-md: 16px;                 // 次级卡片、按钮组
+  --radius-lg: 20px;                 // 主卡片
+  --radius-xl: 24px;                 // 大卡片、弹窗
+  --radius-btn: 28px;                // 按钮胶囊
+
+  // ---------- 阴影（粉调弥散阴影） ----------
+  --shadow-sm: 0 2px 8px rgba(255, 143, 171, 0.08);   // 小卡片、列表项
+  --shadow-md: 0 6px 20px rgba(255, 143, 171, 0.12);  // 主卡片、悬浮态
+  --shadow-lg: 0 12px 32px rgba(255, 143, 171, 0.15); // 弹窗、底部Tab、浮层
+
+  // ---------- 渐变 ----------
+  --gradient-primary: linear-gradient(135deg, #FF8FAB 0%, #FFB3C6 100%);
+  --gradient-card: linear-gradient(135deg, #FFFFFF 0%, #FFF5F8 100%);
+  --gradient-halo: linear-gradient(180deg, #FFF5F8 0%, #FFE5EC 100%);
+
+  // ---------- 动效时长曲线 ----------
+  --ease-micro: 150ms ease-out;                                       // 微交互
+  --ease-transition: 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);      // 过渡
+  --ease-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);             // 弹性强调
+
+  // ---------- 布局尺寸 ----------
+  --tab-bar-height: 128px;                                              // 底部浮动TabBar高度（含padding）
+}

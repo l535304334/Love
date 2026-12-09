@@ -1,0 +1,9 @@
+{
+  "name": "updatePeriod",
+  "version": "1.0.0",
+  "description": "经期数据更新（含男女权限校验、内容安全）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "saveProfile",
+  "version": "1.0.0",
+  "description": "保存个人资料+关系信息（admin权限绕过_openid限制）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

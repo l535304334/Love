@@ -1,0 +1,9 @@
+{
+  "name": "createMemo",
+  "version": "1.0.0",
+  "description": "创建备忘录（内容安全校验 + 写入）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

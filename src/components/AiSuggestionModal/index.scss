@@ -1,0 +1,213 @@
+// AI 建议弹窗（马卡龙清新少女风）
+
+.ai-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(92, 75, 81, 0.55);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  animation: aiFadeIn 0.25s ease-out both;
+}
+
+@keyframes aiFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aiScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ai-modal-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 80vh;
+  background: #FFFFFF;
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(255, 143, 171, 0.3);
+  animation: aiScaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+// ── 头部 ──
+
+.ai-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 28px 20px;
+  background: linear-gradient(135deg, var(--color-bg) 0%, #F8E8FF 100%);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 28px;
+    right: 28px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-secondary-pink), transparent);
+  }
+}
+
+.ai-modal-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary-purple) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(255, 143, 171, 0.35);
+}
+
+.ai-modal-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.ai-modal-title-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ai-modal-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+}
+
+.ai-modal-subtitle {
+  font-size: 22px;
+  color: var(--color-text-secondary);
+  letter-spacing: 1px;
+}
+
+.ai-modal-close {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &:active {
+    background: rgba(255, 194, 209, 0.4);
+    transform: scale(0.9);
+  }
+}
+
+.ai-modal-close-icon {
+  font-size: 40px;
+  color: var(--color-text-secondary);
+  line-height: 1;
+}
+
+// ── 提示条 ──
+
+.ai-modal-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 24px 0;
+  padding: 14px 18px;
+  background: rgba(200, 182, 255, 0.12);
+  border-radius: 16px;
+  border-left: 4px solid var(--color-secondary-purple);
+}
+
+.ai-modal-hint-icon {
+  font-size: 26px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.ai-modal-hint-text {
+  font-size: 24px;
+  color: #7B6B8A;
+  line-height: 1.5;
+  flex: 1;
+}
+
+// ── 内容区 ──
+
+.ai-modal-body {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+  max-height: 50vh;
+}
+
+.ai-modal-suggestion {
+  font-size: 28px;
+  color: var(--color-text);
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+// ── 操作按钮 ──
+
+.ai-modal-actions {
+  display: flex;
+  gap: 14px;
+  padding: 16px 24px 28px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.ai-modal-btn {
+  flex: 1;
+  padding: 20px 0;
+  border-radius: 32px;
+  text-align: center;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.ai-modal-btn--ghost {
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+}
+
+.ai-modal-btn--ghost .ai-modal-btn-text {
+  color: var(--color-text-secondary);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.ai-modal-btn--primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  box-shadow: 0 8px 20px rgba(255, 143, 171, 0.35);
+}
+
+.ai-modal-btn--primary .ai-modal-btn-text {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}

@@ -1,0 +1,98 @@
+// 倒计时展示：粉调氛围 + 大数字 + 翻页动效（马卡龙风）
+
+.countdown-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 28px;
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-bg) 100%);
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(255, 143, 171, 0.12);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #FFE5EC;
+
+  // 顶部小爱心装饰
+  &::before {
+    content: '💗';
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 24px;
+    opacity: 0.6;
+    animation: float-gentle 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '💗';
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    font-size: 16px;
+    opacity: 0.4;
+    animation: float-gentle 2.5s ease-in-out infinite 0.5s;
+    pointer-events: none;
+  }
+}
+
+.countdown-number {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+// 天数字：加大 + 蜜桃粉 + 半粗
+// 注意：微信小程序不支持 background-clip: text，使用纯色代替渐变文字
+.countdown-days {
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  line-height: 1;
+  letter-spacing: -2px;
+  display: inline-flex;
+}
+
+.countdown-unit {
+  font-size: 36px;
+  color: var(--color-primary);
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+.countdown-label {
+  font-size: 26px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.countdown-subtitle {
+  font-size: 24px;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.5px;
+}
+
+// ── 翻页感数字变化 ──
+
+@keyframes countdownFlip {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.countdown-flip {
+  display: inline-block;
+  animation: countdownFlip 0.3s ease-out;
+  will-change: transform, opacity;
+}

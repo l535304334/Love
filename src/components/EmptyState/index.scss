@@ -1,0 +1,55 @@
+// 空状态：浮动emoji + 可爱文案 + 可选操作按钮（马卡龙风）
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  position: relative;
+}
+
+// emoji 浮动
+.empty-icon {
+  font-size: 88px;
+  margin-bottom: 20px;
+  opacity: 0.85;
+  animation: float-gentle 2.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+// 文案：温暖粉棕
+.empty-text {
+  font-size: 28px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+
+// 操作按钮
+.empty-action-btn {
+  margin-top: 32px;
+  padding: 14px 40px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 28px;
+  box-shadow: 0 4px 12px rgba(255, 143, 171, 0.3);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+}
+
+.empty-action-text {
+  font-size: 26px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 1px;
+}

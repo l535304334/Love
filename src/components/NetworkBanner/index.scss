@@ -1,0 +1,14 @@
+.network-banner {
+  padding: 14rpx 32rpx;
+  background: linear-gradient(90deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 138, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+.network-banner-text {
+  font-size: 26rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}

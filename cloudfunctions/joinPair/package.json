@@ -1,0 +1,9 @@
+{
+  "name": "joinPair",
+  "version": "1.0.0",
+  "description": "通过配对码加入配对",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
